@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<link href="../favicon.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../favicon.svg" rel="apple-touch-icon"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<link href="https://zoomy.services/animated-creatives.html" rel="canonical"/>
+<title>Creativos publicitarios animados: Zoomy</title>
+<meta content="Short animated ads made for Meta. We animate from your brief — no footage needed. Feed and story formats, $200 per 30 seconds." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="../css/style.css?v=20260427b" rel="stylesheet"/>
+<style>
+.phase-rows{display:flex;flex-direction:column;gap:0;margin-top:3rem}
+.phase-row{display:grid;grid-template-columns:200px 1fr;gap:3.5rem;padding:2.5rem 0;border-bottom:1px solid var(--border);align-items:start;position:relative}
+.phase-row:first-child{border-top:1px solid var(--border)}
+.phase-label{font-family:var(--f-mono);font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.5rem}
+.phase-name{font-family:var(--f-display);font-size:1.15rem;font-weight:700;color:#fff}
+.phase-accent{display:block;width:32px;height:2px;border-radius:2px;margin-top:.75rem}
+.phase-ghost{font-family:var(--f-display);font-size:7rem;font-weight:900;line-height:1;position:absolute;right:0;top:50%;transform:translateY(-50%);pointer-events:none;user-select:none;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.06}
+.item-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-top:1rem}
+.item-list li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--text-2);line-height:1.6}
+.item-list li::before{content:"\2014";color:var(--muted);flex-shrink:0;margin-top:1px}
+.stats-strip{padding:3rem 2rem;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:var(--max-w);margin:0 auto}
+.stat-block{text-align:center;padding:1.25rem 1rem}
+.stat-block-num{font-family:var(--f-display);font-size:2rem;font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.4rem}
+.stat-block-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-family:var(--f-mono)}
+.format-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.format-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;position:relative;overflow:hidden}
+.format-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-main)}
+.format-label{font-family:var(--f-mono);font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.5rem}
+.format-name{font-family:var(--f-display);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.6rem}
+.format-desc{font-size:.875rem;color:var(--text-2);line-height:1.7}
+.pricing-callout{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:3rem;position:relative;overflow:hidden}
+.pricing-callout::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-main)}
+.pricing-half{padding:2.25rem 2.5rem;position:relative}
+.pricing-half:first-child{border-right:1px solid var(--border)}
+.pricing-half-tag{font-family:var(--f-mono);font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem}
+.pricing-half-price{font-family:var(--f-display);font-size:2.5rem;font-weight:700;color:#fff;line-height:1;margin-bottom:.25rem}
+.pricing-half-price span{font-size:1rem;font-weight:400;color:var(--muted)}
+.pricing-half-desc{font-size:.875rem;color:var(--text-2);line-height:1.65;margin-top:.75rem}
+.pricing-half-list{list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:.4rem}
+.pricing-half-list li{font-size:.8rem;color:var(--text-2);display:flex;gap:8px;align-items:flex-start}
+.pricing-half-list li::before{content:"\2713";color:var(--accent);font-weight:700;flex-shrink:0}
+.ai-video-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem;position:relative;overflow:hidden;margin-top:2rem}
+.ai-video-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899)}
+@media(max-width:768px){
+  .phase-row{grid-template-columns:1fr;gap:1rem}
+  .format-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .pricing-callout{grid-template-columns:1fr}
+  .pricing-half:first-child{border-right:none;border-bottom:1px solid var(--border)}
+  .phase-ghost{display:none}
+  .section-inner > div[style*="grid-template-columns:1fr 460px"]{grid-template-columns:1fr}
+}
+</style>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-L5RX761T33"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5RX761T33',{send_page_view:true});</script>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","wd5th9teha");</script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a.btn[href*="contact"], a.btn-nav[href*="contact"]').forEach(function(el){el.addEventListener('click',function(){gtag('event','cta_click',{event_category:'engagement',event_label:el.textContent.trim().substring(0,50)});clarity('event','cta_click');fbq('track','Contact');});});var scrollMilestones={25:false,50:false,75:false,90:false};window.addEventListener('scroll',function(){var scrollPct=Math.round((window.scrollY/(document.body.scrollHeight-window.innerHeight))*100);Object.keys(scrollMilestones).forEach(function(m){if(!scrollMilestones[m]&&scrollPct>=parseInt(m)){scrollMilestones[m]=true;gtag('event','scroll_depth',{event_category:'engagement',event_label:m+'%',value:parseInt(m)});}});},{passive:true});});</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','972114368527990');fbq('track','PageView');</script>
+<noscript><img alt="" height="1" src="https://www.facebook.com/tr?id=972114368527990&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
+<style>
+#free-bar{position:fixed;top:0;left:0;right:0;z-index:10001;height:44px;overflow:hidden;background:var(--bg-dark,#0D0D0B);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 3rem;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(max-width:600px){#free-bar{padding:0 2.5rem 0 1rem;gap:8px;}}
+.bar-off #free-bar{display:none!important}
+@media(max-width:600px){.bar-full{display:none!important}.bar-short{display:inline!important}}
+</style>
+<script>(function(){if(sessionStorage.getItem('fzb')||sessionStorage.getItem('fzb_shown')){document.documentElement.classList.add('bar-off');}else{sessionStorage.setItem('fzb_shown','1');}})();</script>
+<script>localStorage.setItem('zmy_lang','es');</script></head>
+<body>
+<div id="free-bar">
+<span class="bar-full" style="font-size:.78rem;color:rgba(255,255,255,.85);font-weight:400;letter-spacing:.01em;">Vista previa gratuita del sitio web: creamos su primera página antes de que pague. Cada sitio incluye páginas de carrito, pago y utilidades gratuitas.</span>
+<span class="bar-short" style="display:none;font-size:.75rem;color:rgba(255,255,255,.85);font-weight:400;">Vista previa gratuita del sitio web, sin compromiso.</span>
+<a href="contact.html" onmouseout="this.style.background='rgba(255,255,255,.12)'" onmouseover="this.style.background='rgba(255,255,255,.22)'" style="flex-shrink:0;font-size:.75rem;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;text-decoration:none;white-space:nowrap;transition:background .15s">Reclama página gratuita →</a>
+<button aria-label="Descartar" onclick="(function(){document.documentElement.classList.add('bar-off');sessionStorage.setItem('fzb','1');})();" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.5);font-size:1rem;cursor:pointer;padding:4px 8px;line-height:1">✕</button>
+</div>
+<div id="scroll-progress"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<nav>
+<a class="nav-logo logo-turq" href="index.html">Zoomy<span class="nav-logo-sub">Estudio de producción digital</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a data-i18n="nav.websites" href="website-design.html">Sitios web</a></li>
+<li><a data-i18n="nav.chatbots" href="chatbot.html">Chatbots</a></li>
+<li><a data-i18n="nav.phone" href="phone-agent.html">Agentes telefónicos</a></li>
+<li><a class="active" data-i18n="nav.creatives" href="animated-creatives.html">Creativos</a></li>
+<li><a data-i18n="nav.campaigns" href="campaign-portfolio.html">Campañas</a></li>
+<li><a data-i18n="nav.about" href="about.html">Acerca de</a></li>
+<li><a data-i18n="nav.pricing" href="pricing.html">Precios</a></li>
+<li><a data-i18n="nav.contact" href="contact.html">Contacto</a></li>
+</ul>
+<div style="display:flex;align-items:center;gap:16px;">
+<div class="lang-switcher">
+<a class="lang-btn" href="../animated-creatives.html">EN</a>
+<a class="lang-btn" href="../fr/animated-creatives.html">FR</a>
+<span class="lang-btn lang-active" style="opacity:1;font-weight:700;cursor:default;">ES</span>
+</div>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><a class="btn-nav" href="contact.html"><span data-i18n="nav.cta">Iniciar un proyecto</span> ›</a>
+<button aria-label="Menú" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<!-- HERO -->
+<section class="hero" style="min-height:55vh">
+<div class="section-inner">
+<div class="section-tag" style="margin-bottom:1.5rem;">Creatividad del anuncio</div>
+<h1><span class="h1-accent" data-text="Animated ad creatives.">Creatividades publicitarias animadas.</span><br/>No se necesitan imágenes.</h1>
+<p style="color:var(--text-2);font-size:1.1rem;line-height:1.8;max-width:580px;margin:0 auto 2.5rem;">Animaciones en bucle breves creadas para Google Ads, feeds sociales y ubicaciones de visualización. Usted nos informa sobre el producto, el mensaje y la audiencia; nosotros nos encargamos de todo lo demás. Los tres formatos se entregan listos para cargar.</p>
+<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+<a class="btn btn-primary btn-lg" href="contact.html">Enviar un resumen</a>
+<a class="btn btn-ghost btn-lg" href="#process">Cómo funciona ›</a>
+</div>
+</div>
+</section>
+<!-- STATS STRIP -->
+<div class="stats-strip">
+<div class="stats-row">
+<div class="stat-block"><div class="stat-block-num">$300</div><div class="stat-block-label">Por vídeo animado</div></div>
+<div class="stat-block"><div class="stat-block-num">Cualquier longitud</div><div class="stat-block-label">Tiempo de ejecución animado</div></div>
+<div class="stat-block"><div class="stat-block-num">3</div><div class="stat-block-label">Formatos entregados</div></div>
+<div class="stat-block"><div class="stat-block-num">2</div><div class="stat-block-label">Rondas de revisión</div></div>
+</div>
+</div>
+<!-- SHOWCASE -->
+<section class="section">
+<div class="section-inner">
+<div style="display:grid;grid-template-columns:1fr 460px;gap:3.5rem;align-items:center;">
+<div class="reveal">
+<div class="section-tag">Trabajo de verdad</div>
+<h2 class="section-title" style="margin-bottom:1.5rem;">Así es como se ve una animación terminada.</h2>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;margin-bottom:1.5rem;">El anuncio que se reproduce a la derecha se produjo sin imágenes. Gráficos en movimiento, texto animado y sonido, creados íntegramente a partir de un resumen. Mismo formato y calidad que recibe cada cliente.</p>
+<ul class="item-list">
+<li>Formato cuadrado 1:1: alimentación lista</li>
+<li>Gráficos en movimiento y superposiciones de texto animado</li>
+<li>Sin imágenes, no se necesita equipo de cámara</li>
+<li>Cualquier longitud: tú eliges la longitud</li>
+<li>Subtítulos disponibles bajo petición</li>
+<li>$300 por 30 segundos, los tres formatos incluidos</li>
+</ul>
+</div>
+<div class="reveal">
+<div style="background:var(--bg-dark);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;font-family:system-ui,sans-serif;box-shadow:0 24px 64px rgba(0,0,0,.6);">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;">
+<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;color:#fff;flex-shrink:0;">Z</div>
+<div><div style="font-size:.82rem;font-weight:600;color:#fff;line-height:1.2;">Zoomy</div><div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:1px;">Patrocinado · META</div></div>
+<div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:1.1rem;letter-spacing:.1em;">⋯</div>
+</div>
+<div style="padding:0 14px 10px;font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.5;">Chatbot de IA para su negocio: responde preguntas, programa citas y trabaja las 24 horas, los 7 días de la semana. <span style="color:#818cf8;">zoomy.services</span></div>
+<video aria-label="Ejemplo de creatividad de anuncio animado" autoplay="" loop="" muted="" playsinline="" style="width:100%;display:block;aspect-ratio:1/1;object-fit:cover;">
+<source src="../video/chatbot_ad.mp4" type="video/mp4"/>
+</video>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08);">
+<div><div style="font-size:.67rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.07em;">zoomy.services</div><div style="font-size:.8rem;font-weight:600;color:#fff;margin-top:2px;">Chatbot de IA para su sitio web</div></div>
+<div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:7px 14px;font-size:.75rem;font-weight:600;color:#fff;white-space:nowrap;">Más información</div>
+</div>
+<div style="padding:8px 14px;border-top:1px solid rgba(255,255,255,.06);display:flex;gap:1.5rem;">
+<span style="font-size:.73rem;color:rgba(255,255,255,.28);">👍 Me gusta</span>
+<span style="font-size:.73rem;color:rgba(255,255,255,.28);">💬 Comentar</span>
+<span style="font-size:.73rem;color:rgba(255,255,255,.28);">→ Compartir</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FORMATS -->
+<section class="section" style="background:var(--bg-soft);">
+<div class="section-inner">
+<div class="section-tag">Lo que hacemos</div>
+<h2 class="section-title">Construido para la alimentación. Diseñado para detener el desplazamiento.</h2>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;max-width:600px;margin-top:.75rem;">Estos son anuncios animados cortos y en bucle, no ediciones en vivo ni presentaciones de diapositivas. Gráficos en movimiento y animación asistida por IA, diseñados para la forma en que las personas consumen contenido en Google Ads, feeds sociales y ubicaciones de visualización. Sin equipo de cámara, sin estudio, sin esperas para ver las imágenes.</p>
+<div class="format-grid">
+<div class="format-card reveal"><div class="format-label">Formato 01</div><div class="format-name">Alimentación cuadrada — 1:1</div><div class="format-desc">Feed de Facebook e Instagram. El formato predeterminado para la mayoría de los objetivos de la campaña. 1080×1080px, hasta 30 segundos.</div></div>
+<div class="format-card reveal"><div class="format-label">Formato 02</div><div class="format-name">Alimentación vertical — 4:5</div><div class="format-desc">Recorte más alto para el feed de Instagram: ocupa más espacio en la pantalla que el cuadrado. Mayor visibilidad en el scroll. 1080×1350px.</div></div>
+<div class="format-card reveal"><div class="format-label">Formato 03</div><div class="format-name">Historia y carretes - 9:16</div><div class="format-desc">Vertical de pantalla completa para ubicaciones de Historias y Reels. 1080×1920px. Requerido para campañas colocadas en historias.</div></div>
+</div>
+</div>
+</section>
+<!-- PROCESS -->
+<section class="section" id="process">
+<div class="section-inner">
+<div class="section-tag">Proceso</div>
+<h2 class="section-title">Breve para subir en tres pasos.</h2>
+<div class="phase-rows">
+<div class="phase-row reveal">
+<div><div class="phase-label">Paso</div><div class="phase-name">01<br/>Breve</div><span class="phase-accent" style="background:var(--grad-main);"></span></div>
+<div>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;margin-bottom:1rem;">Usted nos envía el producto, el mensaje que desea transmitir y cualquier activo de marca que tenga. No hay plantilla que completar: un mensaje breve es suficiente para comenzar.</p>
+<ul class="item-list"><li>Nombre del producto y qué hace</li><li>Lo único que quieres que los espectadores se lleven</li><li>Público objetivo (edad, interés, intención)</li><li>Logotipo y colores de la marca si están disponibles</li></ul>
+</div>
+<div class="phase-ghost">01</div>
+</div>
+<div class="phase-row reveal">
+<div><div class="phase-label">Paso</div><div class="phase-name">02<br/>Animamos</div><span class="phase-accent" style="background:var(--grad-main);"></span></div>
+<div>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;margin-bottom:1rem;">Producimos la animación: gráficos en movimiento, transiciones, superposiciones de texto y sonido. Los tres formatos se producen a partir del mismo informe. Usted revisa un borrador y puede solicitar hasta dos rondas de revisiones.</p>
+<ul class="item-list"><li>Gráficos en movimiento y elementos animados</li><li>Superposiciones de texto de marca y llamado a la acción</li><li>Diseño de sonido cuando corresponda</li><li>Hasta 2 rondas de revisión incluidas</li></ul>
+</div>
+<div class="phase-ghost">02</div>
+</div>
+<div class="phase-row reveal">
+<div><div class="phase-label">Paso</div><div class="phase-name">03<br/>Tú subes</div><span class="phase-accent" style="background:var(--grad-main);"></span></div>
+<div>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;margin-bottom:1rem;">Entregamos archivos MP4 terminados en los tres formatos, listos para ingresar directamente al Administrador de anuncios. Si ejecuta campañas a través de nosotros, manejamos la carga directamente.</p>
+<ul class="item-list"><li>MP4 entregado: listo para plataforma</li><li>Los tres formatos en una única entrega</li><li>Listo para cargar directamente en su plataforma publicitaria</li><li>Nos encargamos de la carga si ejecuta campañas a través de nosotros</li></ul>
+</div>
+<div class="phase-ghost">03</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ANIMATION PRICING -->
+<section class="section" style="background:var(--bg-soft);">
+<div class="section-inner">
+<div class="section-tag">Animación</div>
+<h2 class="section-title">Creativos animados hechos a mano.</h2>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;max-width:600px;margin-top:.75rem;">Creado a mano a partir de su informe: gráficos en movimiento, superposiciones de marca, sin plantillas.</p>
+<div class="pricing-callout reveal" style="margin-top:2.5rem;">
+<div class="pricing-half">
+<div class="pricing-half-tag">Creativos de imágenes animadas</div>
+<div style="display:inline-flex;align-items:center;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:.72rem;font-family:var(--f-mono);font-weight:700;letter-spacing:.04em;padding:4px 11px;border-radius:999px;margin-bottom:.6rem;">~22% de la tarifa de agencia</div>
+<div class="pricing-half-price">$100<span> / conjunto</span></div>
+<p class="pricing-half-desc">Anuncios con imágenes fijas hechos a mano, ni IA ni fotografías de archivo. Superposiciones de marca y elementos animados, diseñados para funcionar en cualquier feed o ubicación de visualización.</p>
+<ul class="pricing-half-list"><li>Anuncios gráficos listos para el feed con elementos en movimiento</li><li>Colores y logotipo de la marca aplicados</li><li>Se entregan varios tamaños</li><li>No se necesita fotografía</li><li>2 rondas de revisión incluidas</li></ul>
+<a class="btn btn-ghost" href="contact.html" style="margin-top:1.5rem;display:inline-block;">Obtener creatividades de imágenes ›</a>
+</div>
+<div class="pricing-half">
+<div class="pricing-half-tag">Vídeo animado</div>
+<div style="display:inline-flex;align-items:center;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:.72rem;font-family:var(--f-mono);font-weight:700;letter-spacing:.04em;padding:4px 11px;border-radius:999px;margin-bottom:.6rem;">25% de la tarifa de agencia</div>
+<div class="pricing-half-price">$300<span> / bloque de los 30</span></div>
+<p class="pricing-half-desc">Un anuncio animado terminado en tres formatos. Se incluyen dos rondas de revisión. Entregado como MP4, listo para ejecutarse en Google Ads, redes sociales o display.</p>
+<ul class="pricing-half-list"><li>1:1 cuadrado, 4:5 vertical, 9:16 piso</li><li>Gráficos en movimiento y sonido</li><li>Colores y logotipo de la marca aplicados</li><li>Hasta 2 rondas de revisión</li><li>Entrega de MP4: lista para plataforma</li></ul>
+<a class="btn btn-ghost" href="contact.html" style="margin-top:1.5rem;display:inline-block;">Obtener un vídeo ›</a>
+</div>
+</div>
+</div>
+</section>
+<!-- AI PRICING -->
+<section class="section">
+<div class="section-inner">
+<div class="section-tag">Generado por IA</div>
+<h2 class="section-title">Imágenes y vídeos generados por IA.</h2>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;max-width:600px;margin-top:.75rem;">Sin equipo de cámara, sin sesión de fotos. Usted describe la escena: nosotros la generamos, la marcamos y la entregamos lista para funcionar.</p>
+<div class="pricing-callout reveal" style="margin-top:2.5rem;">
+<div class="pricing-half">
+<div class="pricing-half-tag">Anuncios con imágenes de IA</div>
+<div style="display:inline-flex;align-items:center;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:.72rem;font-family:var(--f-mono);font-weight:700;letter-spacing:.04em;padding:4px 11px;border-radius:999px;margin-bottom:.6rem;">~33% de la tarifa de agencia</div>
+<div class="pricing-half-price">$100<span> / conjunto</span></div>
+<p class="pricing-half-desc">Imágenes fotorrealistas generadas por IA diseñadas según su informe: tomas de estilo de vida de productos, imágenes conceptuales, imágenes destacadas. Se aplicaron superposiciones de marca. Más rápido y económico que una sesión de fotos.</p>
+<ul class="pricing-half-list"><li>Imágenes fotorrealistas generadas por IA</li><li>Estilo de vida del producto y elementos visuales de los héroes</li><li>Superposiciones de marca y texto aplicado</li><li>Múltiples formatos entregados</li><li>2 rondas de revisión incluidas</li></ul>
+<a class="btn btn-ghost" href="contact.html" style="margin-top:1.5rem;display:inline-block;">Obtenga imágenes de IA ›</a>
+</div>
+<div class="pricing-half">
+<div class="pricing-half-tag">Anuncios de vídeo con IA</div>
+<div style="display:inline-flex;align-items:center;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:.72rem;font-family:var(--f-mono);font-weight:700;letter-spacing:.04em;padding:4px 11px;border-radius:999px;margin-bottom:.6rem;">25% de la tarifa de agencia</div>
+<div class="pricing-half-price">$499<span> / vídeo</span></div>
+<p class="pricing-half-desc">Imágenes fotorrealistas generadas por IA para campañas que necesitan revelaciones cinematográficas de productos, escenas de estilo de vida o clips de historias de marca. Usted describe la escena: nosotros la generamos y la entregamos.</p>
+<ul class="pricing-half-list"><li>Imágenes fotorrealistas generadas por IA</li><li>Revelaciones de productos y escenas de estilo de vida</li><li>Hasta 32 segundos</li><li>Formateado para cualquier plataforma · Entrega MP4</li><li>Subtítulos disponibles bajo petición</li></ul>
+<a class="btn btn-ghost" href="contact.html" style="margin-top:1.5rem;display:inline-block;">Obtenga un vídeo de IA ›</a>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="section" style="position:relative;overflow:hidden;">
+<div class="aurora" style="opacity:.4;"></div>
+<div class="section-inner" style="text-align:center;z-index:2;position:relative;">
+<div class="section-tag" >Empezar</div>
+<h2 class="section-title">Cuéntanos qué quieres animar.</h2>
+<p class="section-sub" style="text-align:center;margin:1.5rem auto 2.5rem;">Producto, mensaje, audiencia, colores de marca. Eso es todo lo que necesitamos para empezar.</p>
+<a class="btn btn-primary btn-lg" href="contact.html">Enviar un resumen creativo</a>
+</div>
+</section>
+<footer>
+<div class="footer-inner">
+<div class="footer-grid">
+<div>
+<div class="footer-logo footer-logo">Zoomy</div>
+<p class="footer-tagline" data-i18n="footer.tagline">Gestión de campañas, sitios web personalizados, chatbots de IA y agentes telefónicos.</p>
+</div>
+<div class="footer-col"><h4 data-i18n="footer.services">Servicios</h4><ul>
+<li><a data-i18n="nav.campaigns" href="campaign-portfolio.html">Gestión de campañas</a></li>
+<li><a data-i18n="nav.websites" href="website-design.html">Sitios web</a></li>
+<li><a data-i18n="nav.phone" href="phone-agent.html">Agentes telefónicos</a></li>
+<li><a href="chatbot.html">Chatbots de IA</a></li>
+<li><a class="active" href="animated-creatives.html">Creatividades animadas</a></li>
+</ul></div>
+<div class="footer-col"><h4 data-i18n="footer.company">Empresa</h4><ul>
+<li><a href="about.html">Sobre nosotros</a></li><li><a href="portfolio.html">Nuestro Trabajo</a></li><li><a href="faq.html">FAQ</a></li>
+</ul></div>
+<div class="footer-col"><h4 data-i18n="footer.contact">Contacto</h4><ul>
+<li><a href="contact.html">Iniciar un proyecto</a></li>
+<li><a href="mailto:contact@zoomy.services">contact@zoomy.services</a></li>
+</ul>
+<div style="margin-top:20px;"><span class="badge badge-green badge-dot" data-i18n="footer.open">Abierto a Proyectos</span></div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Zoomy — Todos los derechos reservados.</span>
+<span style="display:flex;gap:20px;"><a data-i18n="footer.privacy" href="privacy.html">Privacidad</a><a data-i18n="footer.terms" href="terms.html">Términos</a></span>
+</div>
+</div>
+</footer>
+<script src="../js/main.js?v=20260416"></script>
+
+<script src="../js/chatbot.js?v=20260422a"></script>
+<script>
+function toggleTheme(){
+  var html=document.documentElement;
+  var isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  localStorage.setItem('zt',isDark?'light':'dark');
+  var btn=document.getElementById('themeToggle');
+  if(btn)btn.innerHTML=isDark
+    ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+    :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+}
+(function(){
+  var t=localStorage.getItem('zt')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
+</body>
+</html>

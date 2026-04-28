@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link href="favicon.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon.svg" rel="apple-touch-icon"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<link href="https://zoomy.services/faq.html" rel="canonical"/>
+<title>FAQ — Zoomy</title>
+<meta content="Frequently asked questions about campaign management, websites, chatbots, phone agents, and working with Zoomy." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="css/style.css?v=20260427b" rel="stylesheet"/>
+<style>
+.faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
+.faq-item{border-bottom:1px solid var(--border);padding:1.5rem 0}
+.faq-item:first-child{padding-top:0}
+.faq-q{font-family:var(--f-display);font-weight:600;font-size:1rem;color:var(--text);margin-bottom:.75rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-a{color:var(--text-2);font-size:.9rem;line-height:1.75}
+.faq-icon{color:var(--accent);font-size:1.2rem;flex-shrink:0;transition:transform .3s}
+.faq-section{margin-bottom:3rem}
+.faq-section-title{font-family:var(--f-mono);font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.15em;margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr}}
+</style>
+<!-- ═══ ANALYTICS & TRACKING ═══ -->
+<!-- Google Analytics 4 -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-L5RX761T33"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L5RX761T33', {
+      send_page_view: true
+    });
+  </script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wd5th9teha");
+  </script>
+<!-- Custom event tracking -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Track outbound CTA clicks (contact page links)
+      document.querySelectorAll('a.btn[href*="contact"], a.btn-nav[href*="contact"]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          gtag('event', 'cta_click', {event_category: 'engagement', event_label: el.textContent.trim().substring(0,50)});
+          clarity('event', 'cta_click');
+          fbq('track', 'Contact');
+        });
+      });
+      // Track phone demo button
+      document.querySelectorAll('[id*="demo"], [class*="demo"], [id*="phone"], a[href*="tel:"]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          gtag('event', 'phone_demo_click', {event_category: 'engagement'});
+          clarity('event', 'phone_demo_click');
+          fbq('track', 'Contact');
+        });
+      });
+      // Track free bar claim click
+      var freeBar = document.getElementById('free-bar');
+      if (freeBar) {
+        freeBar.querySelector('a') && freeBar.querySelector('a').addEventListener('click', function() {
+          gtag('event', 'free_bar_claim', {event_category: 'engagement'});
+          clarity('event', 'free_bar_claim');
+          fbq('track', 'Lead');
+        });
+      }
+      // Track scroll depth (25%, 50%, 75%, 90%)
+      var scrollMilestones = {25: false, 50: false, 75: false, 90: false};
+      window.addEventListener('scroll', function() {
+        var scrollPct = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+        Object.keys(scrollMilestones).forEach(function(m) {
+          if (!scrollMilestones[m] && scrollPct >= parseInt(m)) {
+            scrollMilestones[m] = true;
+            gtag('event', 'scroll_depth', {event_category: 'engagement', event_label: m + '%', value: parseInt(m)});
+          }
+        });
+      }, {passive: true});
+      // Track contact form submit
+      document.querySelectorAll('form').forEach(function(form) {
+        form.addEventListener('submit', function() {
+          gtag('event', 'form_submit', {event_category: 'conversion', event_label: window.location.pathname});
+          clarity('event', 'form_submit');
+          fbq('track', 'Lead');
+        });
+      });
+    });
+  </script>
+<!-- ═══ END TRACKING ═══ -->
+<!-- ═══ META PIXEL ═══ -->
+<script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    (function(){
+    var _ud={};
+    var _fbc=document.cookie.match(/_fbc=([^;]+)/);
+    var _fbp=document.cookie.match(/_fbp=([^;]+)/);
+    try{var _p=new URLSearchParams(window.location.search);var _cl=_p.get('fbclid');
+    if(_cl&&!_fbc){var _fc='fb.1.'+Date.now()+'.'+_cl;document.cookie='_fbc='+_fc+';path=/;max-age=7776000;SameSite=Lax';_ud.fbc=_fc;}
+    else if(_fbc){_ud.fbc=_fbc[1];}
+    if(_fbp){_ud.fbp=_fbp[1];}}catch(e){}
+    fbq('init','972114368527990',_ud);
+    fbq('track','PageView');
+  })();
+  </script>
+<noscript><img height="1" src="https://www.facebook.com/tr?id=972114368527990&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
+<!-- ═══ END META PIXEL ═══ -->
+</head>
+<body>
+<div id="scroll-progress"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<nav>
+<a class="nav-logo logo-turq" href="index.html">Zoomy<span class="nav-logo-sub">Digital Production Studio</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a data-i18n="nav.websites" href="website-design.html">Websites / Apps</a></li>
+<li><a data-i18n="nav.chatbots" href="chatbot.html">Chatbots</a></li>
+<li><a data-i18n="nav.phone" href="phone-agent.html">Phone Agents</a></li>
+<li><a data-i18n="nav.creatives" href="animated-creatives.html">Creatives</a></li>
+<li><a data-i18n="nav.campaigns" href="campaign-portfolio.html">Campaigns</a></li>
+<li><a data-i18n="nav.about" href="about.html">About</a></li>
+<li><a data-i18n="nav.pricing" href="pricing.html">Pricing</a></li>
+<li><a data-i18n="nav.contact" href="contact.html">Contact</a></li>
+</ul>
+<div style="display:flex;align-items:center;gap:16px;">
+<div class="lang-switcher">
+<button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+<a class="lang-btn" href="fr/faq.html">FR</a>
+<a class="lang-btn" href="es/faq.html">ES</a>
+</div>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><a class="btn-nav" href="contact.html"><span data-i18n="nav.cta">Start a Project</span> ›</a>
+<button aria-label="Menu" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<section class="hero" style="min-height:55vh;">
+<div class="section-inner">
+<div class="section-tag" data-i18n="faq.hero.tag" style="margin-bottom:1.5rem;">FAQ</div>
+<h1>Frequently asked<br/><span class="h1-accent">questions.</span></h1>
+<p class="hero-sub" data-i18n="faq.hero.sub">Everything you need to know about working with us. Can't find your answer? Email contact@zoomy.services.</p>
+</div>
+</section>
+<section class="section">
+<div class="section-inner">
+<div class="faq-grid">
+<div>
+<div class="section-tag" style="margin-bottom:1.5rem;">Jump to</div>
+<ul style="list-style:none;display:flex;flex-direction:column;gap:.75rem;">
+<li><a href="#general" style="color:var(--text-2);font-size:.9rem;transition:color var(--ease);">General questions</a></li>
+<li><a href="#campaigns" style="color:var(--text-2);font-size:.9rem;">Campaign files</a></li>
+<li><a href="#websites" style="color:var(--text-2);font-size:.9rem;">Websites</a></li>
+<li><a href="#chatbots" style="color:var(--text-2);font-size:.9rem;">AI Chatbots</a></li>
+<li><a href="#phone" style="color:var(--text-2);font-size:.9rem;">Phone agents</a></li>
+<li><a href="#process" style="color:var(--text-2);font-size:.9rem;">Process &amp; pricing</a></li>
+</ul>
+<div style="margin-top:2rem;padding:1.5rem;background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.15);border-radius:14px;">
+<div style="font-weight:600;color:#fff;margin-bottom:.5rem;font-size:.95rem;">Still have questions?</div>
+<p style="color:var(--text-2);font-size:.875rem;margin-bottom:1rem;">We typically respond within 24 hours.</p>
+<a class="btn btn-primary" href="contact.html" style="font-size:.85rem;padding:10px 20px;">Get in Touch</a>
+</div>
+</div>
+<div>
+<div class="faq-section" id="general">
+<div class="faq-section-title">General</div>
+<div class="faq-item reveal">
+<div class="faq-q">What does Zoomy do exactly? <span class="faq-icon">+</span></div>
+<div class="faq-a">We are a digital production studio. We specialise in Meta Ads (Facebook and Instagram campaigns), build custom multilingual websites with booking systems and admin panels, develop AI chatbots trained on your business, and build AI phone agents that handle inbound calls. We also set up hosting and register domains on request.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">What is the typical timeline for a project? <span class="faq-icon">+</span></div>
+<div class="faq-a">It depends on the scope. A simple landing page takes less time than a multilingual booking platform. We agree on a timeline as part of the brief before any work starts, and we stick to it. We'll give you a realistic estimate when we scope your project.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">Do you work with clients outside the US? <span class="faq-icon">+</span></div>
+<div class="faq-a">Yes. We're remote-first and work with clients worldwide. Our core team is remote-first (CET timezone) but we handle clients across the US, Middle East, and Asia without issues.</div>
+</div>
+</div>
+<div class="faq-section" id="campaigns">
+<div class="faq-section-title">Campaigns</div>
+<div class="faq-item reveal">
+<div class="faq-q">Do you create and manage the campaigns? <span class="faq-icon">+</span></div>
+<div class="faq-a">Yes. We handle the full process — strategy, audience setup, ad copy, tracking configuration, and ongoing management. That means monitoring performance, optimising spend, adjusting targeting as data comes in, and sending you regular reports. Campaigns run in your ad account.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">Which platforms do you cover? <span class="faq-icon">+</span></div>
+<div class="faq-a">Meta Ads — Facebook and Instagram. That's our primary platform and where we have the deepest expertise. If you need campaigns on Google, TikTok, LinkedIn, or another platform, contact us and we'll let you know if it's something we can take on.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">What does ongoing campaign management include? <span class="faq-icon">+</span></div>
+<div class="faq-a">Setup covers strategy, audience configuration, ad copy, creative briefs, UTM parameters, and pixel implementation. Ongoing management includes performance monitoring, budget optimisation, audience adjustments, creative testing when ads fatigue, and a regular performance report covering results and next steps.</div>
+</div>
+</div>
+<div class="faq-section" id="websites">
+<div class="faq-section-title">Websites</div>
+<div class="faq-item reveal">
+<div class="faq-q">Do you use WordPress or page builders? <span class="faq-icon">+</span></div>
+<div class="faq-a">Never. Every site we build is custom-coded from scratch — HTML, CSS, JavaScript, with backend powered by Supabase (PostgreSQL). No WordPress, no Webflow, no templates. This gives us full control over performance, animations, and mobile experience.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">Can you build multilingual sites? <span class="faq-icon">+</span></div>
+<div class="faq-a">Yes — it's one of our specialties. We've built in English, French, Spanish, and more. Our static site generator produces separate pages per language with proper hreflang tags, language switchers, and fallback logic for partial translations.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">Do you handle hosting and domain registration? <span class="faq-icon">+</span></div>
+<div class="faq-a">Yes, on request. If you need a domain registered and hosting configured, we handle both as part of the project. If you already have a domain and hosting provider, we deploy to those instead. Either way is fine — just mention it in your brief.</div>
+</div>
+</div>
+<div class="faq-section" id="chatbots">
+<div class="faq-section-title">AI Chatbots</div>
+<div class="faq-item reveal">
+<div class="faq-q">How does the chatbot work technically? <span class="faq-icon">+</span></div>
+<div class="faq-a">The chatbot is powered by Gemini AI (with a Groq fallback) and runs through a Cloudflare Worker deployed on your own infrastructure — not a third-party SaaS platform. There are no per-seat or per-message platform fees. Conversations are logged to your own secure storage and never shared with third parties.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">What languages can the chatbot speak? <span class="faq-icon">+</span></div>
+<div class="faq-a">As many as you need. We build the knowledge base in each language separately. English, French, Spanish and more — whatever your customers speak. The chatbot detects the language and responds accordingly.</div>
+</div>
+</div>
+<div class="faq-section" id="phone">
+<div class="faq-section-title">AI Phone Agent</div>
+<div class="faq-item reveal">
+<div class="faq-q">What does the AI phone agent actually do? <span class="faq-icon">+</span></div>
+<div class="faq-a">It answers your inbound calls, speaks naturally in any language, and handles common requests without human involvement. During a call it can check your calendar, book or cancel appointments in real time, collect caller details, and answer questions about your business. It operates 24 hours a day and every call generates a full transcript for quality review.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">What does the agent need to get started? <span class="faq-icon">+</span></div>
+<div class="faq-a">The agent is trained on the information you provide. If you have an existing website, we can work from that. If not, you supply the business details — services, pricing, hours, policies, booking rules — and we build the knowledge base from that. The more complete the information, the better the agent performs.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">Can it book appointments directly? <span class="faq-icon">+</span></div>
+<div class="faq-a">Yes, when a calendar integration is included. The agent checks availability in real time during the call and writes the booking directly to your calendar. It can also handle cancellations and rescheduling. The integration is scoped and built as part of the project.</div>
+</div>
+</div>
+<div class="faq-section" id="process">
+<div class="faq-section-title">Process &amp; Pricing</div>
+<div class="faq-item reveal">
+<div class="faq-q">How do I get a price? <span class="faq-icon">+</span></div>
+<div class="faq-a">Every project is custom-scoped. Email us at contact@zoomy.services with your project description and we typically respond within 24 hours with a tailored quote. Pricing depends on scope, complexity, and timeline. We always work to fixed budgets — no hourly billing.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">How does the briefing process work? <span class="faq-icon">+</span></div>
+<div class="faq-a">We start with a detailed brief form or call. We ask about your goals, target audience, timeline, and budget. From there we define the scope, agree on deliverables, and confirm the price. Production starts once the deposit is paid.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q">Do you offer revisions? <span class="faq-icon">+</span></div>
+<div class="faq-a">Yes. All projects include at least one revision round. We build revision windows into the timeline so they don't delay your launch. We are available after launch for any issues that arise from the delivered work.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="footer-inner">
+<div class="footer-grid">
+<div>
+<div class="footer-logo footer-logo">Zoomy</div>
+<p class="footer-tagline" data-i18n="footer.tagline">Campaign management, custom websites, AI chatbots, and phone agents.</p>
+</div>
+<div class="footer-col"><h4 data-i18n="footer.services">Services</h4><ul>
+<li><a data-i18n="nav.campaigns" href="campaign-portfolio.html">Campaigns</a></li>
+<li><a data-i18n="nav.websites" href="website-design.html">Websites / Apps</a></li>
+<li><a data-i18n="nav.phone" href="phone-agent.html">Phone Agents</a></li>
+<li><a href="chatbot.html">AI Chatbots</a></li>
+<li><a href="animated-creatives.html">Animated Creatives</a></li>
+</ul></div>
+<div class="footer-col"><h4 data-i18n="footer.company">Company</h4><ul>
+<li><a class="active" href="about.html">About Us</a></li>
+<li><a href="portfolio.html">Our Work</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul></div>
+<div class="footer-col"><h4 data-i18n="footer.contact">Contact</h4><ul>
+<li><a href="contact.html">Start a Project</a></li>
+<li><a href="mailto:contact@zoomy.services">contact@zoomy.services</a></li>
+</ul>
+<div style="margin-top:20px;"><span class="badge badge-green badge-dot" data-i18n="footer.open">Open for Projects</span></div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Zoomy — All rights reserved.</span>
+<span style="display:flex;gap:20px;"><a data-i18n="footer.privacy" href="privacy.html">Privacy</a><a data-i18n="footer.terms" href="terms.html">Terms</a></span>
+</div>
+</div>
+</footer>
+<script src="js/main.js?v=20260416"></script>
+<script src="js/i18n.js?v=20260416"></script>
+<script src="js/chatbot.js?v=20260422a"></script>
+<script>
+// ── Theme toggle ──
+function toggleTheme(){
+  var html=document.documentElement;
+  var isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  localStorage.setItem('zt',isDark?'light':'dark');
+  var btn=document.getElementById('themeToggle');
+  if(btn)btn.innerHTML=isDark
+    ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+    :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+}
+(function(){
+  var t=localStorage.getItem('zt')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  window.addEventListener('DOMContentLoaded',function(){
+    var btn=document.getElementById('themeToggle');
+    if(btn&&t==='dark')btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  });
+})();
+</script>
+</body>
+</html>

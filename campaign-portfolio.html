@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link href="favicon.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon.svg" rel="apple-touch-icon"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<link href="https://zoomy.services/campaign-portfolio.html" rel="canonical"/>
+<title>Campaigns — Zoomy</title>
+<meta content="We build what Google Ads campaigns are made of — keyword strategy, ad group structure, ad copy, conversion tracking, and creatives. Structured and ready to launch." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="css/style.css?v=20260427b" rel="stylesheet"/>
+<style>
+/* ── Stats strip ── */
+.stats-strip{padding:3rem 2rem;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:var(--max-w);margin:0 auto}
+.stat-block{text-align:center;padding:1.25rem 1rem}
+.stat-block-num{font-family:var(--f-display);font-size:2rem;font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.4rem}
+.stat-block-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-family:var(--f-mono)}
+
+/* ── Service cards ── */
+.service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.45);border-color:rgba(255,255,255,.12)}
+.service-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px}
+.service-card.s1::before{background:var(--accent)}
+.service-card.s2::before{background:var(--accent)}
+.service-card.s3::before{background:linear-gradient(90deg,var(--accent),var(--accent-dk))}
+.service-card-num{font-family:var(--f-mono);font-size:.6rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.1rem}
+.service-card-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;flex-shrink:0}
+.service-card.s1 .service-card-icon{background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3)}
+.service-card.s2 .service-card-icon{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3)}
+.service-card.s3 .service-card-icon{background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.25)}
+.service-card-title{font-family:var(--f-display);font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.6rem}
+.service-card-desc{font-size:.875rem;color:var(--text-2);line-height:1.72;flex:1}
+.service-card-list{list-style:none;margin-top:1.1rem;display:flex;flex-direction:column;gap:.45rem}
+.service-card-list li{font-size:.8rem;color:var(--text-2);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.service-card-list li::before{content:"–";color:var(--muted);flex-shrink:0}
+.service-card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem}
+.service-card-tag{font-family:var(--f-mono);font-size:.6rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:3px 9px;border-radius:var(--radius-full);letter-spacing:.05em}
+.service-card-cta{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;color:var(--accent);margin-top:1.25rem;text-decoration:none;font-weight:600;transition:gap .15s;width:fit-content}
+.service-card-cta:hover{gap:9px}
+
+/* ── Process steps ── */
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:3rem;position:relative}
+.process-steps::before{content:"";position:absolute;top:25px;left:calc(12.5% + 22px);right:calc(12.5% + 22px);height:1px;background:var(--border)}
+.process-step{text-align:center;padding:0 .75rem;position:relative;z-index:1}
+.process-circle{width:50px;height:50px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:var(--f-mono);font-size:.72rem;font-weight:700;color:#fff;position:relative}
+.process-circle span{position:relative;z-index:1}
+.process-circle::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--grad-main);opacity:.18}
+.process-step-label{font-family:var(--f-display);font-size:.88rem;font-weight:700;color:#fff;margin-bottom:.35rem}
+.process-step-desc{font-size:.775rem;color:var(--muted);line-height:1.6}
+
+/* ── Pricing callout ── */
+.pricing-callout{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:3rem;position:relative;overflow:hidden}
+.pricing-callout::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-main)}
+.pricing-half{padding:2.25rem 2.5rem;position:relative}
+.pricing-half:first-child{border-right:1px solid var(--border)}
+.pricing-half-tag{font-family:var(--f-mono);font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem}
+.pricing-half-price{font-family:var(--f-display);font-size:2.5rem;font-weight:700;color:#fff;line-height:1;margin-bottom:.25rem}
+.pricing-half-price span{font-size:1rem;font-weight:400;color:var(--muted)}
+.pricing-half-desc{font-size:.875rem;color:var(--text-2);line-height:1.65;margin-top:.75rem}
+.pricing-half-list{list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:.4rem}
+.pricing-half-list li{font-size:.8rem;color:var(--text-2);display:flex;gap:8px;align-items:flex-start}
+.pricing-half-list li::before{content:"✓";color:var(--accent);font-weight:700;flex-shrink:0}
+
+/* ── Platform block ── */
+.platform-block{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.plat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.plat-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.plat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px}
+.plat-card.gs::before{background:linear-gradient(90deg,#4285F4,#34A853)}
+.plat-card.gd::before{background:linear-gradient(90deg,#FBBC05,#EA4335)}
+.plat-card-logo{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.plat-card.gs .plat-card-logo{background:rgba(66,133,244,.15);border:1px solid rgba(66,133,244,.3)}
+.plat-card.gd .plat-card-logo{background:rgba(251,188,5,.15);border:1px solid rgba(251,188,5,.3)}
+.plat-card-name{font-family:var(--f-display);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.plat-card-desc{font-size:.85rem;color:var(--text-2);line-height:1.7}
+.plat-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.plat-tag{font-family:var(--f-mono);font-size:.6rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:3px 9px;border-radius:var(--radius-full)}
+
+@media(max-width:900px){
+  .service-cards{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .process-steps::before{display:none}
+  .platform-block{grid-template-columns:1fr}
+  .pricing-callout{grid-template-columns:1fr}
+  .pricing-half:first-child{border-right:none;border-bottom:1px solid var(--border)}
+}
+@media(max-width:600px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+<!-- ═══ ANALYTICS & TRACKING ═══ -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-L5RX761T33"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L5RX761T33', { send_page_view: true });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wd5th9teha");
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('a.btn[href*="contact"], a.btn-nav[href*="contact"]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          gtag('event', 'cta_click', {event_category: 'engagement', event_label: el.textContent.trim().substring(0,50)});
+          clarity('event', 'cta_click'); fbq('track', 'Contact');
+        });
+      });
+      var scrollMilestones = {25: false, 50: false, 75: false, 90: false};
+      window.addEventListener('scroll', function() {
+        var scrollPct = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+        Object.keys(scrollMilestones).forEach(function(m) {
+          if (!scrollMilestones[m] && scrollPct >= parseInt(m)) {
+            scrollMilestones[m] = true;
+            gtag('event', 'scroll_depth', {event_category: 'engagement', event_label: m + '%', value: parseInt(m)});
+          }
+        });
+      }, {passive: true});
+    });
+</script>
+<!-- Meta Pixel -->
+<script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    (function(){
+    var _ud={};
+    var _fbc=document.cookie.match(/_fbc=([^;]+)/);
+    var _fbp=document.cookie.match(/_fbp=([^;]+)/);
+    try{var _p=new URLSearchParams(window.location.search);var _cl=_p.get('fbclid');
+    if(_cl&&!_fbc){var _fc='fb.1.'+Date.now()+'.'+_cl;document.cookie='_fbc='+_fc+';path=/;max-age=7776000;SameSite=Lax';_ud.fbc=_fc;}
+    else if(_fbc){_ud.fbc=_fbc[1];}
+    if(_fbp){_ud.fbp=_fbp[1];}}catch(e){}
+    fbq('init','972114368527990',_ud);
+    fbq('track','PageView');
+    fbq('track','ViewContent',{content_name:'Campaign Portfolio',content_category:'Portfolio'});
+  })();
+</script>
+<noscript><img height="1" src="https://www.facebook.com/tr?id=972114368527990&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
+<style>
+#free-bar{position:fixed;top:0;left:0;right:0;z-index:10001;height:44px;overflow:hidden;background:var(--bg-dark,#0D0D0B);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 3rem;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(max-width:600px){#free-bar{padding:0 2.5rem 0 1rem;gap:8px;}}
+.bar-off #free-bar{display:none!important}
+@media(max-width:600px){.bar-full{display:none!important}.bar-short{display:inline!important}}
+</style>
+<script>(function(){if(sessionStorage.getItem('fzb')||sessionStorage.getItem('fzb_shown')){document.documentElement.classList.add('bar-off');}else{sessionStorage.setItem('fzb_shown','1');}})();</script>
+</head>
+<body>
+<div id="free-bar">
+<span class="bar-full" style="font-size:.78rem;color:rgba(255,255,255,.85);font-weight:400;letter-spacing:.01em;">Free website preview — we build your first page before you pay. Every site includes cart, checkout &amp; utility pages free.</span>
+<span class="bar-short" style="display:none;font-size:.75rem;color:rgba(255,255,255,.85);font-weight:400;">Free website preview — no commitment.</span>
+<a href="contact.html" onmouseout="this.style.background='rgba(255,255,255,.12)'" onmouseover="this.style.background='rgba(255,255,255,.22)'" style="flex-shrink:0;font-size:.75rem;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;text-decoration:none;white-space:nowrap;transition:background .15s">Claim free page →</a>
+<button aria-label="Dismiss" onclick="(function(){document.documentElement.classList.add('bar-off');sessionStorage.setItem('fzb','1');})();" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.5);font-size:1rem;cursor:pointer;padding:4px 8px;line-height:1">✕</button>
+</div>
+<div id="scroll-progress"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<nav>
+<a class="nav-logo logo-turq" href="index.html">Zoomy<span class="nav-logo-sub">Digital Production Studio</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a data-i18n="nav.websites" href="website-design.html">Websites / Apps</a></li>
+<li><a data-i18n="nav.chatbots" href="chatbot.html">Chatbots</a></li>
+<li><a data-i18n="nav.phone" href="phone-agent.html">Phone Agents</a></li>
+<li><a data-i18n="nav.creatives" href="animated-creatives.html">Creatives</a></li>
+<li><a class="active" data-i18n="nav.campaigns" href="campaign-portfolio.html">Campaigns</a></li>
+<li><a data-i18n="nav.about" href="about.html">About</a></li>
+<li><a data-i18n="nav.pricing" href="pricing.html">Pricing</a></li>
+<li><a data-i18n="nav.contact" href="contact.html">Contact</a></li>
+</ul>
+<div style="display:flex;align-items:center;gap:16px;">
+<div class="lang-switcher">
+<button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+<a class="lang-btn" href="fr/campaign-portfolio.html">FR</a>
+<a class="lang-btn" href="es/campaign-portfolio.html">ES</a>
+</div>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><a class="btn-nav" href="contact.html"><span data-i18n="nav.cta">Start a Project</span> ›</a>
+<button aria-label="Menu" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<!-- ═══ HERO ═══ -->
+<section class="hero" style="min-height:58vh">
+<div class="section-inner">
+<div class="section-tag" style="margin-bottom:1.5rem;">Campaign Production</div>
+<h1>
+<span class="h1-accent">Built for campaigns.</span><br/>Ready to launch.
+</h1>
+<p style="color:var(--text-2);font-size:1.05rem;line-height:1.8;max-width:580px;margin:0 auto 2.5rem;">We build everything your Google Ads campaign needs — keyword strategy, ad group structure, copy, and creatives. Delivered as a complete file package. Light ongoing management available if you need it.</p>
+<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+<a class="btn btn-primary" href="contact.html">Start a Campaign Brief ›</a>
+<a class="btn btn-ghost" href="#what-we-build">See what we build ↓</a>
+</div>
+</div>
+</section>
+<!-- ═══ STATS STRIP ═══ -->
+<div class="stats-strip">
+<div class="stats-row">
+<div class="stat-block reveal">
+<div class="stat-block-num">3</div>
+<div class="stat-block-label">Core deliverables</div>
+</div>
+<div class="stat-block reveal reveal-delay-1">
+<div class="stat-block-num">~5 days</div>
+<div class="stat-block-label">Typical turnaround</div>
+</div>
+<div class="stat-block reveal reveal-delay-2">
+<div class="stat-block-num">Fixed</div>
+<div class="stat-block-label">Price agreed upfront</div>
+</div>
+<div class="stat-block reveal reveal-delay-3">
+<div class="stat-block-num">Yours</div>
+<div class="stat-block-label">You own everything</div>
+</div>
+</div>
+</div>
+<!-- ═══ SERVICE CARDS ═══ -->
+<section class="section" id="what-we-build">
+<div class="section-inner">
+<div class="section-tag">What we deliver</div>
+<h2 class="section-title">What we build for you.</h2>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;max-width:580px;margin-top:.75rem;">Great campaigns don't fail because of the platform — they fail because the keyword strategy is weak, the copy doesn't land, or the structure was never properly thought through. We take care of all of it before you spend a penny.</p>
+<div class="service-cards stagger-children">
+<!-- Card 1: Campaign Files -->
+<div class="service-card s1 reveal">
+<div class="service-card-num">01 — Campaign Files</div>
+<div class="service-card-icon">
+<svg fill="none" height="22" viewbox="0 0 24 24" width="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="#6366f1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path><polyline points="14,2 14,8 20,8" stroke="#6366f1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></polyline><line stroke="#6366f1" stroke-linecap="round" stroke-width="1.75" x1="16" x2="8" y1="13" y2="13"></line><line stroke="#6366f1" stroke-linecap="round" stroke-width="1.75" x1="16" x2="8" y1="17" y2="17"></line><polyline points="10,9 9,9 8,9" stroke="#6366f1" stroke-linecap="round" stroke-width="1.75"></polyline></svg>
+</div>
+<div class="service-card-title">Campaign Files &amp; Structure</div>
+<div class="service-card-desc">Everything you need to launch a Google Ads campaign — built, documented, and ready to hand to your team or go live. We define the keyword strategy, write the copy, structure the ad groups, and deliver a complete setup package.</div>
+<ul class="service-card-list">
+<li>Keyword research and match type strategy</li>
+<li>Ad group structure built and documented</li>
+<li>Responsive search ad copy written for every ad group</li>
+<li>Bidding strategy and budget recommendations</li>
+<li>UTM parameter structure configured</li>
+<li>Full setup doc — ready to upload or hand off</li>
+</ul>
+<div class="service-card-tags">
+<span class="service-card-tag">Keyword Research</span>
+<span class="service-card-tag">Ad Copy</span>
+<span class="service-card-tag">UTM Setup</span>
+<span class="service-card-tag">Setup Doc</span>
+</div>
+</div>
+<!-- Card 2: Pixel & Tracking -->
+<div class="service-card s2 reveal">
+<div class="service-card-num">02 — Conversion Tracking</div>
+<div class="service-card-icon">
+<svg fill="none" height="22" viewbox="0 0 24 24" width="22"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12" stroke="#8b5cf6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></polyline></svg>
+</div>
+<div class="service-card-title">Conversion Tracking Setup</div>
+<div class="service-card-desc">Google Ads only optimises well when it can see what converts. We set up conversion tracking through Google Tag and GA4 so the algorithm bids against real signals — purchases, leads, calls — from day one.</div>
+<ul class="service-card-list">
+<li>Google Tag installed and verified across all pages</li>
+<li>Conversion actions configured in Google Ads (purchase, lead, call)</li>
+<li>GA4 linked and cross-referenced with Google Ads</li>
+<li>Auto-tagging confirmed and UTM structure aligned</li>
+<li>Test conversions confirmed before go-live</li>
+<li>All changes documented</li>
+</ul>
+<div class="service-card-tags">
+<span class="service-card-tag">Google Tag</span>
+<span class="service-card-tag">Conversion Actions</span>
+<span class="service-card-tag">GA4</span>
+<span class="service-card-tag">Auto-tagging</span>
+</div>
+</div>
+<!-- Card 3: Ad Creatives -->
+<div class="service-card s3 reveal">
+<div class="service-card-num">03 — Ad Creatives</div>
+<div class="service-card-icon">
+<svg fill="none" height="22" viewbox="0 0 24 24" width="22"><polygon points="5,3 19,12 5,21 5,3" stroke="#ec4899" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></polygon></svg>
+</div>
+<div class="service-card-title">Animated Ad Creatives</div>
+<div class="service-card-desc">Short animated ads built for Google Ads display and video placements — delivered as MP4 files ready to upload. We animate from your brief. No footage, no assets, nothing needed on your end.</div>
+<ul class="service-card-list">
+<li>Feed (4:5), Story (9:16), and Square (1:1) formats</li>
+<li>Animated from your product, message, and audience brief</li>
+<li>MP4 delivered — ready to upload to your ad platform</li>
+<li>Copy and CTA written to match each placement</li>
+<li>Revisions included</li>
+<li>AI-generated video available on request</li>
+</ul>
+<div class="service-card-tags">
+<span class="service-card-tag">Display</span>
+<span class="service-card-tag">YouTube</span>
+<span class="service-card-tag">Square 1:1</span>
+<span class="service-card-tag">MP4</span>
+</div>
+<a class="service-card-cta" href="animated-creatives.html">See creative samples ›</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section" style="background:var(--bg-soft);">
+<div class="section-inner">
+<div class="section-tag">The process</div>
+<h2 class="section-title">Here's how it goes.</h2>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;max-width:520px;margin-top:.75rem;">Four steps from first conversation to a finished, launch-ready campaign package.</p>
+<div class="process-steps">
+<div class="process-step reveal">
+<div class="process-circle"><span>01</span></div>
+<div class="process-step-label">Share the brief</div>
+<div class="process-step-desc">Tell us your product, audience, goal, and which deliverables you need. The more detail, the better.</div>
+</div>
+<div class="process-step reveal reveal-delay-1">
+<div class="process-circle"><span>02</span></div>
+<div class="process-step-label">We scope it</div>
+<div class="process-step-desc">We come back with exactly what we'll build and a fixed price. No surprises, no open-ended billing.</div>
+</div>
+<div class="process-step reveal reveal-delay-2">
+<div class="process-circle"><span>03</span></div>
+<div class="process-step-label">We build</div>
+<div class="process-step-desc">Files, tracking, and creatives produced and delivered — typically within five business days.</div>
+</div>
+<div class="process-step reveal reveal-delay-3">
+<div class="process-circle"><span>04</span></div>
+<div class="process-step-label">Hand-off</div>
+<div class="process-step-desc">You receive everything, ready to upload and launch. Your team runs it, or we do — your call.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══ PLATFORM FOCUS ═══ -->
+<section class="section">
+<div class="section-inner">
+<div class="section-tag">Platform Focus</div>
+<h2 class="section-title">Built around Google Ads.</h2>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;max-width:580px;margin-top:.75rem;">Our campaign files, keyword strategy, and copy are built specifically for Google Ads — Search and Display. The platform where intent is highest and the setup matters most.</p>
+<div class="platform-block stagger-children">
+<div class="plat-card gs reveal">
+<div class="plat-card-logo">
+<svg fill="none" height="22" viewbox="0 0 24 24" width="22"><path d="M21.35 11.1H12.18V13.83H18.69C18.36 17.64 15.19 19.27 12.19 19.27C8.36 19.27 5 16.25 5 12C5 7.9 8.2 4.73 12.2 4.73C15.29 4.73 17.1 6.7 17.1 6.7L19 4.72C19 4.72 16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12C2.03 17.05 6.16 22 12.25 22C17.6 22 21.5 18.33 21.5 12.91C21.5 11.76 21.35 11.1 21.35 11.1Z" fill="#4285F4"></path></svg>
+</div>
+<div class="plat-card-name">Google Search</div>
+<div class="plat-card-desc">Keyword-targeted campaigns that capture demand at the moment of intent. We build the keyword structure, ad groups, and responsive search ad copy — ready to go live.</div>
+<div class="plat-tags"><span class="plat-tag">Keyword Strategy</span><span class="plat-tag">RSAs</span><span class="plat-tag">Ad Groups</span><span class="plat-tag">Bidding</span></div>
+</div>
+<div class="plat-card gd reveal reveal-delay-1">
+<div class="plat-card-logo">
+<svg fill="none" height="22" viewbox="0 0 24 24" width="22"><rect fill="none" height="14" rx="2" stroke="#FBBC05" stroke-width="1.75" width="20" x="2" y="5"></rect><path d="M2 10h20" stroke="#EA4335" stroke-width="1.75"></path></svg>
+</div>
+<div class="plat-card-name">Google Display &amp; YouTube</div>
+<div class="plat-card-desc">Animated creatives formatted for display and video placements. We build the assets and the targeting spec — ready to upload and run alongside your search campaigns.</div>
+<div class="plat-tags"><span class="plat-tag">Display</span><span class="plat-tag">YouTube</span><span class="plat-tag">Animated MP4</span><span class="plat-tag">Targeting Spec</span></div>
+</div>
+</div>
+<div class="reveal" style="margin-top:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;">
+<div>
+<div style="font-family:var(--f-display);font-weight:600;color:#fff;margin-bottom:.3rem;">Running on Meta, TikTok, or another platform?</div>
+<div style="font-size:.875rem;color:var(--text-2);">Get in touch — we'll let you know if we can help and what it would look like.</div>
+</div>
+<a class="btn btn-ghost" href="contact.html" style="white-space:nowrap;flex-shrink:0;">Contact us ›</a>
+</div>
+</div>
+</section>
+<!-- ═══ WANT US TO RUN IT? ═══ -->
+<section class="section">
+<div class="section-inner">
+<div class="reveal" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:3rem;position:relative;overflow:hidden;text-align:center;">
+<div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-main);"></div>
+<div class="section-tag" style="margin-bottom:1.5rem;">Full Campaign Management</div>
+<h2 style="font-family:var(--f-display);font-size:1.75rem;font-weight:700;color:#fff;margin-bottom:1rem;">Want us to manage it too?</h2>
+<p style="color:var(--text-2);font-size:.95rem;line-height:1.8;max-width:560px;margin:0 auto 2rem;">If you want more than the files — if you'd like us to handle the day-to-day on Google Ads, monitor performance, adjust bids, and report back to you — get in touch and we'll walk you through how that works.</p>
+<a class="btn btn-primary" href="contact.html">Ask about campaign management ›</a>
+</div>
+</div>
+</section>
+<!-- ═══ CTA ═══ -->
+<section class="section" style="position:relative;overflow:hidden;">
+<div class="aurora" style="opacity:.4;"></div>
+<div class="section-inner" style="text-align:center;z-index:2;position:relative;">
+<div class="section-tag" >Get Started</div>
+<h2 class="section-title">Tell us what you need built.</h2>
+<p class="section-sub" style="text-align:center;margin:1.5rem auto 2.5rem;">Creatives, pixel setup, campaign files, or all three — share the brief and we'll scope it and price it.</p>
+<a class="btn btn-primary btn-lg" href="contact.html">Start a Campaign Brief ›</a>
+</div>
+</section>
+<footer>
+<div class="footer-inner">
+<div class="footer-grid">
+<div>
+<div class="footer-logo footer-logo">Zoomy</div>
+<p class="footer-tagline" data-i18n="footer.tagline">Campaign production, custom websites, AI chatbots, and phone agents.</p>
+</div>
+<div class="footer-col"><h4 data-i18n="footer.services">Services</h4><ul>
+<li><a class="active" href="campaign-portfolio.html">Campaigns</a></li>
+<li><a data-i18n="nav.websites" href="website-design.html">Websites / Apps</a></li>
+<li><a data-i18n="nav.phone" href="phone-agent.html">Phone Agents</a></li>
+<li><a href="chatbot.html">AI Chatbots</a></li>
+<li><a href="animated-creatives.html">Animated Creatives</a></li>
+</ul></div>
+<div class="footer-col"><h4 data-i18n="footer.company">Company</h4><ul>
+<li><a href="about.html">About Us</a></li>
+<li><a href="portfolio.html">Our Work</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul></div>
+<div class="footer-col"><h4 data-i18n="footer.contact">Contact</h4><ul>
+<li><a href="contact.html">Start a Project</a></li>
+<li><a href="mailto:contact@zoomy.services">contact@zoomy.services</a></li>
+</ul>
+<div style="margin-top:20px;"><span class="badge badge-green badge-dot" data-i18n="footer.open">Open for Projects</span></div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Zoomy — All rights reserved.</span>
+<span style="display:flex;gap:20px;"><a data-i18n="footer.privacy" href="privacy.html">Privacy</a><a data-i18n="footer.terms" href="terms.html">Terms</a></span>
+</div>
+</div>
+</footer>
+<script src="js/main.js?v=20260421"></script>
+<script src="js/i18n.js?v=20260421"></script>
+<script src="js/chatbot.js?v=20260421"></script>
+<script>
+// ── Theme toggle ──
+function toggleTheme(){
+  var html=document.documentElement;
+  var isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  localStorage.setItem('zt',isDark?'light':'dark');
+  var btn=document.getElementById('themeToggle');
+  if(btn)btn.innerHTML=isDark
+    ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+    :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+}
+(function(){
+  var t=localStorage.getItem('zt')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  window.addEventListener('DOMContentLoaded',function(){
+    var btn=document.getElementById('themeToggle');
+    if(btn&&t==='dark')btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  });
+})();
+</script>
+</body>
+</html>

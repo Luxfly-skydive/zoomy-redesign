@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link href="favicon.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon.svg" rel="apple-touch-icon"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<link href="https://zoomy.services/about.html" rel="canonical"/>
+<title>About — Zoomy</title>
+<meta content="We are a growing digital production studio. We build campaign files, websites, and AI chatbots for ambitious brands." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="css/style.css?v=20260427b" rel="stylesheet"/>
+<style>
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.value-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem}
+.value-num{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);margin-bottom:1rem;letter-spacing:.1em}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;text-align:center}
+@media(max-width:900px){.values-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+<!-- ═══ ANALYTICS & TRACKING ═══ -->
+<!-- Google Analytics 4 -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-L5RX761T33"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L5RX761T33', {
+      send_page_view: true
+    });
+  </script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wd5th9teha");
+  </script>
+<!-- Custom event tracking -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Track outbound CTA clicks (contact page links)
+      document.querySelectorAll('a.btn[href*="contact"], a.btn-nav[href*="contact"]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          gtag('event', 'cta_click', {event_category: 'engagement', event_label: el.textContent.trim().substring(0,50)});
+          clarity('event', 'cta_click');
+          fbq('track', 'Contact');
+        });
+      });
+      // Track phone demo button
+      document.querySelectorAll('[id*="demo"], [class*="demo"], [id*="phone"], a[href*="tel:"]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          gtag('event', 'phone_demo_click', {event_category: 'engagement'});
+          clarity('event', 'phone_demo_click');
+          fbq('track', 'Contact');
+        });
+      });
+      // Track free bar claim click
+      var freeBar = document.getElementById('free-bar');
+      if (freeBar) {
+        freeBar.querySelector('a') && freeBar.querySelector('a').addEventListener('click', function() {
+          gtag('event', 'free_bar_claim', {event_category: 'engagement'});
+          clarity('event', 'free_bar_claim');
+          fbq('track', 'Lead');
+        });
+      }
+      // Track scroll depth (25%, 50%, 75%, 90%)
+      var scrollMilestones = {25: false, 50: false, 75: false, 90: false};
+      window.addEventListener('scroll', function() {
+        var scrollPct = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+        Object.keys(scrollMilestones).forEach(function(m) {
+          if (!scrollMilestones[m] && scrollPct >= parseInt(m)) {
+            scrollMilestones[m] = true;
+            gtag('event', 'scroll_depth', {event_category: 'engagement', event_label: m + '%', value: parseInt(m)});
+          }
+        });
+      }, {passive: true});
+      // Track contact form submit
+      document.querySelectorAll('form').forEach(function(form) {
+        form.addEventListener('submit', function() {
+          gtag('event', 'form_submit', {event_category: 'conversion', event_label: window.location.pathname});
+          clarity('event', 'form_submit');
+          fbq('track', 'Lead');
+        });
+      });
+    });
+  </script>
+<!-- ═══ END TRACKING ═══ -->
+<!-- ═══ META PIXEL ═══ -->
+<script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    (function(){
+    var _ud={};
+    var _fbc=document.cookie.match(/_fbc=([^;]+)/);
+    var _fbp=document.cookie.match(/_fbp=([^;]+)/);
+    try{var _p=new URLSearchParams(window.location.search);var _cl=_p.get('fbclid');
+    if(_cl&&!_fbc){var _fc='fb.1.'+Date.now()+'.'+_cl;document.cookie='_fbc='+_fc+';path=/;max-age=7776000;SameSite=Lax';_ud.fbc=_fc;}
+    else if(_fbc){_ud.fbc=_fbc[1];}
+    if(_fbp){_ud.fbp=_fbp[1];}}catch(e){}
+    fbq('init','972114368527990',_ud);
+    fbq('track','PageView');
+  })();
+  </script>
+<noscript><img height="1" src="https://www.facebook.com/tr?id=972114368527990&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
+<!-- ═══ END META PIXEL ═══ -->
+</head>
+<body>
+<div id="scroll-progress"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<nav>
+<a class="nav-logo logo-turq" href="index.html">Zoomy<span class="nav-logo-sub">Digital Production Studio</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a data-i18n="nav.websites" href="website-design.html">Websites / Apps</a></li>
+<li><a data-i18n="nav.chatbots" href="chatbot.html">Chatbots</a></li>
+<li><a data-i18n="nav.phone" href="phone-agent.html">Phone Agents</a></li>
+<li><a data-i18n="nav.creatives" href="animated-creatives.html">Creatives</a></li>
+<li><a data-i18n="nav.campaigns" href="campaign-portfolio.html">Campaigns</a></li>
+<li><a class="active" data-i18n="nav.about" href="about.html">About</a></li>
+<li><a data-i18n="nav.pricing" href="pricing.html">Pricing</a></li>
+<li><a data-i18n="nav.contact" href="contact.html">Contact</a></li>
+</ul>
+<div style="display:flex;align-items:center;gap:16px;">
+<div class="lang-switcher">
+<button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+<a class="lang-btn" href="fr/about.html">FR</a>
+<a class="lang-btn" href="es/about.html">ES</a>
+</div>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><a class="btn-nav" href="contact.html"><span data-i18n="nav.cta">Start a Project</span> ›</a>
+<button aria-label="Menu" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<section class="hero" style="min-height:60vh">
+<div class="section-inner">
+<div class="section-tag" data-i18n="about.hero.tag" style="margin-bottom:1.5rem;">About Us</div>
+<h1>Growing team.<br/><span class="h1-accent">Big output.</span></h1>
+<p class="hero-sub" data-i18n="about.hero.sub">We are a growing, AI-augmented digital production studio. We create and manage campaigns, build custom websites, and develop AI tools for businesses.</p>
+</div>
+</section>
+<section class="section">
+<div class="section-inner">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+<div class="reveal-left">
+<div class="section-tag" data-i18n="about.story.tag">Our Story</div>
+<h2 class="section-title" data-i18n="about.story.heading" style="margin-bottom:1.5rem;">Why Zoomy exists.</h2>
+<p data-i18n="about.story.p1" style="color:var(--text-2);line-height:1.8;margin-bottom:1.5rem;">Most agencies are slow, expensive, and templated. We built Zoomy to fix that. We use cutting-edge AI tools to ship production-quality work at startup speed — without sacrificing quality or attention to detail.</p>
+<p data-i18n="about.story.p2" style="color:var(--text-2);line-height:1.8;margin-bottom:1.5rem;">Every project gets the same level of care: proper research, clear thinking, and careful execution. The scope differs by project. The standard does not.</p>
+<p data-i18n="about.story.p3" style="color:var(--text-2);line-height:1.8;">We are remote-first and work with clients internationally.</p>
+</div>
+<div class="reveal-right">
+<div class="terminal">
+<div class="terminal-header">
+<div class="terminal-dot" style="background:#10b981;"></div>
+<div class="terminal-dot" style="background:#f59e0b;"></div>
+<div class="terminal-dot" style="background:#ef4444;"></div>
+<div class="terminal-title">about.txt</div>
+</div>
+<div class="terminal-body">
+<div><span class="term-prompt">$</span> <span class="term-cmd">cat about.txt</span></div>
+<div style="margin-top:1rem;"><span class="term-highlight">Studio type:</span> <span class="term-output">AI-augmented production</span></div>
+<div><span class="term-highlight">Founded:</span> <span class="term-output">2025</span></div>
+<div><span class="term-highlight">Location:</span> <span class="term-output">Remote-first</span></div>
+<div><span class="term-highlight">Specialties:</span></div>
+<div style="margin-left:1rem;"><span class="term-output">- Paid media campaign management</span></div>
+<div style="margin-left:1rem;"><span class="term-output">- Multilingual custom websites</span></div>
+<div style="margin-left:1rem;"><span class="term-output">- AI chatbot development</span></div>
+<div style="margin-left:1rem;"><span class="term-output">- AI phone agent development</span></div>
+<div><span class="term-highlight">Delivery:</span> <span class="term-output">Scoped per project</span></div>
+<div><span class="term-highlight">Languages:</span> <span class="term-output">EN, FR, ES and more</span></div>
+<div style="margin-top:.5rem;"><span class="term-cursor"></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-inner">
+<div style="text-align:center;margin-bottom:1rem;">
+<div class="section-tag">Values</div>
+<h2 class="section-title">How we work.</h2>
+</div>
+<div class="values-grid stagger-children">
+<div class="value-card reveal">
+<div class="value-num" data-i18n="about.v1.num">01 / SPEED</div>
+<h3 data-i18n="about.v1.title" style="color:#fff;font-size:1.2rem;margin-bottom:1rem;">Fast without cutting corners.</h3>
+<p data-i18n="about.v1.desc" style="color:var(--text-2);font-size:.9rem;line-height:1.7;">We use AI tooling to do more with less overhead. The thinking, strategy, and quality standards remain the same — the process is just more efficient.</p>
+</div>
+<div class="value-card reveal reveal-delay-1">
+<div class="value-num" data-i18n="about.v2.num">02 / QUALITY</div>
+<h3 data-i18n="about.v2.title" style="color:#fff;font-size:1.2rem;margin-bottom:1rem;">Production-ready. Always.</h3>
+<p data-i18n="about.v2.desc" style="color:var(--text-2);font-size:.9rem;line-height:1.7;">Every deliverable is built to go live immediately. No rough edges, no placeholder copy, no "to be filled in later." If we deliver it, it's finished.</p>
+</div>
+<div class="value-card reveal reveal-delay-2">
+<div class="value-num" data-i18n="about.v3.num">03 / TRANSPARENCY</div>
+<h3 data-i18n="about.v3.title" style="color:#fff;font-size:1.2rem;margin-bottom:1rem;">No surprises. Ever.</h3>
+<p data-i18n="about.v3.desc" style="color:var(--text-2);font-size:.9rem;line-height:1.7;">Fixed budgets. Clear scope. Daily updates during production. You always know exactly what you're getting and when it's coming.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section" style="background:var(--bg-soft);position:relative;overflow:hidden;">
+<div class="aurora" style="opacity:.4;"></div>
+<div class="section-inner" style="text-align:center;z-index:2;position:relative;">
+<div class="section-tag" >Work With Us</div>
+<h2 class="section-title">Ready to move fast?</h2>
+<p class="section-sub" style="text-align:center;margin:1.5rem auto 2.5rem;">If you have a project in mind, get in touch and we'll come back with a scope and approach.</p>
+<a class="btn btn-primary btn-lg" href="contact.html">Start a Project</a>
+</div>
+</section>
+<footer>
+<div class="footer-inner">
+<div class="footer-grid">
+<div>
+<div class="footer-logo footer-logo">Zoomy</div>
+<p class="footer-tagline" data-i18n="footer.tagline">Campaign management, custom websites, AI chatbots, and phone agents.</p>
+</div>
+<div class="footer-col"><h4 data-i18n="footer.services">Services</h4><ul>
+<li><a data-i18n="nav.campaigns" href="campaign-portfolio.html">Campaigns</a></li>
+<li><a data-i18n="nav.websites" href="website-design.html">Websites / Apps</a></li>
+<li><a data-i18n="nav.phone" href="phone-agent.html">Phone Agents</a></li>
+<li><a href="chatbot.html">AI Chatbots</a></li>
+<li><a href="animated-creatives.html">Animated Creatives</a></li>
+</ul></div>
+<div class="footer-col"><h4 data-i18n="footer.company">Company</h4><ul>
+<li><a class="active" href="about.html">About Us</a></li>
+<li><a href="portfolio.html">Our Work</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul></div>
+<div class="footer-col"><h4 data-i18n="footer.contact">Contact</h4><ul>
+<li><a href="contact.html">Start a Project</a></li>
+<li><a href="mailto:contact@zoomy.services">contact@zoomy.services</a></li>
+</ul>
+<div style="margin-top:20px;"><span class="badge badge-green badge-dot" data-i18n="footer.open">Open for Projects</span></div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Zoomy — All rights reserved.</span>
+<span style="display:flex;gap:20px;"><a data-i18n="footer.privacy" href="privacy.html">Privacy</a><a data-i18n="footer.terms" href="terms.html">Terms</a></span>
+</div>
+</div>
+</footer>
+<script src="js/main.js?v=20260416"></script>
+<script src="js/i18n.js?v=20260416"></script>
+<script src="js/chatbot.js?v=20260422a"></script>
+<script>
+// ── Theme toggle ──
+function toggleTheme(){
+  var html=document.documentElement;
+  var isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  localStorage.setItem('zt',isDark?'light':'dark');
+  var btn=document.getElementById('themeToggle');
+  if(btn)btn.innerHTML=isDark
+    ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+    :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+}
+(function(){
+  var t=localStorage.getItem('zt')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  window.addEventListener('DOMContentLoaded',function(){
+    var btn=document.getElementById('themeToggle');
+    if(btn&&t==='dark')btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  });
+})();
+</script>
+</body>
+</html>
